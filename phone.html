@@ -410,7 +410,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
    phone's scripts: they send #in:… (battery, alerts, radar, buttons),
    the page posts back over the phone's private https line.
    ===================================================================== */
-const VERSION = "2.0";
+const VERSION = "2.1";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -549,11 +549,11 @@ const enc = encodeURIComponent;
    Someone without a lumen device gets the message as a normal Second Life IM (mim → the script).
    Each page supplies: msgUi(k), msgBanner(thread), msgVisible(), msgOpenChat(k). */
 const MS = { tok: "", relay: "", cb: "", me: "", threads: null, unread: 0, open: "", chats: {}, names: {}, near: null, find: null, im: {}, err: "", pollT: 0, typT: 0 };
-try { MS.im = JSON.parse(localStorage.getItem("lumenPhone.msgim") || "{}"); } catch (e) {}
+try { MS.im = JSON.parse(localStorage.getItem("lumenPhone.msgim") || "{}"); MS.cb = localStorage.getItem("lumenPhone.msgcb") || ""; } catch (e) {}
 const mKey = k => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(k || "");
 function msgIn(k, v) {
   if (k === "mr") { if (/^https:\/\/[a-z0-9.-]+$/i.test(v)) MS.relay = v; return true; }
-  if (k === "mc") { if (/^https:\/\/[a-z0-9.-]+\.secondlife\.io(:\d+)?\//i.test(v)) MS.cb = v; return true; }
+  if (k === "mc") { if (/^https:\/\/[a-z0-9.-]+\.secondlife\.io(:\d+)?\//i.test(v)) { MS.cb = v; try { localStorage.setItem("lumenPhone.msgcb", v); } catch (e) {} } return true; }
   if (k === "mt") { if (v && v !== MS.tok) { MS.tok = v; MS.me = v.split(".")[0]; MS.err = ""; setTimeout(() => mLoad(), 0); } return true; }
   if (k === "mu") { if (!MS.threads) { MS.unread = +v || 0; msgUi(); } return true; }
   if (k === "lm") { const q = new URLSearchParams(v); if (q.get("lm") === "new") mLoad(q.get("k") || ""); else mLoad(); return true; }
@@ -582,11 +582,15 @@ function mCmd(k, arg) {
   if (MS.cb) fetch(MS.cb, { method: "POST", mode: "no-cors", body }).catch(() => {});
   send(body);
 }
+// until the screen has its pass, keep asking the device for it (the screen may have reloaded on its own)
+let mAskT = 0;
+function mAsk() { clearTimeout(mAskT); if (MS.tok) return; mCmd("mreg", "1"); mAskT = setTimeout(mAsk, 8000); }
+setTimeout(mAsk, 2500);
 async function mApi(path, body) {
   if (!MS.tok || !MS.relay) throw new Error("off");
   const h = { Authorization: "Bearer " + MS.tok };
   const r = await fetch(MS.relay + path, body === undefined ? { headers: h } : { method: "POST", headers: Object.assign(h, { "Content-Type": "application/json" }), body: JSON.stringify(body) });
-  if (r.status === 401) { MS.tok = ""; mCmd("mreg", "1"); throw new Error("401"); }
+  if (r.status === 401) { MS.tok = ""; mCmd("mreg", "new"); mAsk(); throw new Error("401"); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || "error " + r.status);
   return j;
