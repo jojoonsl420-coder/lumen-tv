@@ -382,7 +382,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </div>
 <script>
 "use strict";
-const VERSION = "1.3";
+const VERSION = "1.4";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -581,11 +581,12 @@ const mpSearch = q => MP + "/products/search?search%5Bkeywords%5D=" + encodeURIC
    when something arrives (lm); the screen then fetches the rest straight from the relay.
    Someone without a lumen device gets the message as a normal Second Life IM (mim → the script).
    Each page supplies: msgUi(k), msgBanner(thread), msgVisible(), msgOpenChat(k). */
-const MS = { tok: "", relay: "", me: "", threads: null, unread: 0, open: "", chats: {}, names: {}, near: null, find: null, im: {}, err: "", pollT: 0, typT: 0 };
+const MS = { tok: "", relay: "", cb: "", me: "", threads: null, unread: 0, open: "", chats: {}, names: {}, near: null, find: null, im: {}, err: "", pollT: 0, typT: 0 };
 try { MS.im = JSON.parse(localStorage.getItem("lumenLaptop.msgim") || "{}"); } catch (e) {}
 const mKey = k => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(k || "");
 function msgIn(k, v) {
   if (k === "mr") { if (/^https:\/\/[a-z0-9.-]+$/i.test(v)) MS.relay = v; return true; }
+  if (k === "mc") { if (/^https:\/\/[a-z0-9.-]+\.secondlife\.io(:\d+)?\//i.test(v)) MS.cb = v; return true; }
   if (k === "mt") { if (v && v !== MS.tok) { MS.tok = v; MS.me = v.split(".")[0]; MS.err = ""; setTimeout(() => mLoad(), 0); } return true; }
   if (k === "mu") { if (!MS.threads) { MS.unread = +v || 0; msgUi(); } return true; }
   if (k === "lm") { const q = new URLSearchParams(v); if (q.get("lm") === "new") mLoad(q.get("k") || ""); else mLoad(); return true; }
@@ -607,11 +608,18 @@ function msgIn(k, v) {
   if (k === "merr") { MS.err = v; msgUi(); return true; }
   return false;
 }
+// a request for the device's Messages script: straight to its own https line, and through Main as a backup
+// (the id makes sure it only happens once however many ways it arrives)
+function mCmd(k, arg) {
+  const body = k + "=" + enc("i" + Math.random().toString(36).slice(2, 8).padEnd(6, "0") + "~" + arg);
+  if (MS.cb) fetch(MS.cb, { method: "POST", mode: "no-cors", body }).catch(() => {});
+  send(body);
+}
 async function mApi(path, body) {
   if (!MS.tok || !MS.relay) throw new Error("off");
   const h = { Authorization: "Bearer " + MS.tok };
   const r = await fetch(MS.relay + path, body === undefined ? { headers: h } : { method: "POST", headers: Object.assign(h, { "Content-Type": "application/json" }), body: JSON.stringify(body) });
-  if (r.status === 401) { MS.tok = ""; send("mreg=1"); throw new Error("401"); }
+  if (r.status === 401) { MS.tok = ""; mCmd("mreg", "1"); throw new Error("401"); }
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error(j.error || "error " + r.status);
   return j;
@@ -663,7 +671,7 @@ async function mSend(k, text) {
     if (!j.lumen) {        // no lumen phone or laptop: it goes to them as a normal SL IM too
       MS.im[j.id] = 1; const ks = Object.keys(MS.im); if (ks.length > 300) delete MS.im[ks[0]];
       try { localStorage.setItem("lumenLaptop.msgim", JSON.stringify(MS.im)); } catch (e) {}
-      send("mim=" + enc(k + "~" + text));
+      mCmd("mim", k + "~" + text);
     }
   } catch (e) { delete m.pend; m.fail = 1; }
   msgUi(k);
@@ -683,7 +691,7 @@ function mFind(q) {
   const ql = q.toLowerCase();
   (MS.threads || []).forEach(t => { if ((t.name || "").toLowerCase().includes(ql)) mFindAdd(t.k, t.name, "In your messages"); });
   msgUi();
-  send("mq=" + enc(q));
+  mCmd("mq", q);
   setTimeout(() => { const f = MS.find; if (f && f.q === q && f.busy) { f.busy = 0; if (!f.heard) f.noans = 1; msgUi(); } }, 15000);
 }
 function mFindAdd(k, name, sub, top) {
@@ -704,7 +712,7 @@ function mFindHtml(row) {
   else if (!f.list.length) out += `<div class="empty">No one called <b>${esc(f.q)}</b> was found. If they're not in this region, use their <b>username</b> (the name under their display name in their profile).</div>`;
   return out;
 }
-function mNear() { send("mp=1"); }
+function mNear() { mCmd("mp", "1"); }
 const mName = k => MS.names[k] || (MS.chats[k] && MS.chats[k].other.name) || "Second Life resident";
 function mAv(k, name, cls = "") {
   const h = parseInt((k || "0").slice(0, 6), 16) % 360 || 210, n = (name || mName(k)).trim();
@@ -787,7 +795,7 @@ const save = () => { try { localStorage.setItem("lumenLaptop", JSON.stringify(S)
 
 /* ---------- talking to the laptop's scripts ---------- */
 let CB = ""; try { CB = localStorage.getItem("lumenLaptopCb") || ""; } catch (e) {}
-const ONCE = /^(tv|pos|lid|view|typ|mq|mim|mp|mreg)=/;
+const ONCE = /^(tv|pos|lid|view|typ)=/;
 function send(body) {
   if (CB) fetch(CB, { method: "POST", mode: "no-cors", body }).catch(() => {});
   if (CB && ONCE.test(body)) return;
