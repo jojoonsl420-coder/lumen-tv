@@ -71,6 +71,7 @@ svg{display:block}
 
 /* ---------- windows ---------- */
 #wins{position:absolute;inset:0;z-index:100}
+#pc.fullon #wins{z-index:5600}      /* a full-screen window covers the top bar and the app bar */
 .win{position:absolute;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:rgba(20,22,31,.86);backdrop-filter:blur(30px) saturate(150%);
   box-shadow:0 28px 80px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.12);transition:opacity .16s,transform .16s}
 .win.min{opacity:0;transform:scale(.92) translateY(30px);pointer-events:none}
@@ -148,6 +149,15 @@ h3 small{font-weight:500;color:var(--faint);font-size:14px}
 .player{position:absolute;inset:0;display:flex;background:#000}
 .player .vbox{flex:1;min-width:0;position:relative;background:#000}
 .player .vbox>div,.player .vbox iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* full screen video: the video fills the whole screen, with a Back button on top */
+.vbtn{position:absolute;z-index:5;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:21px;font-size:15px;font-weight:650;
+  background:rgba(10,11,16,.62);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18),0 6px 20px rgba(0,0,0,.4);transition:opacity .2s,background .2s}
+.vbtn:hover{background:rgba(255,255,255,.22)}
+.vbtn svg{width:20px;height:20px}
+.vbtn.fs{right:14px;bottom:14px;opacity:.55}.vbtn.fs:hover{opacity:1}
+.vbtn.back{left:18px;top:18px;display:none;height:48px;padding:0 20px 0 14px;font-size:17px;opacity:.85}.vbtn.back:hover{opacity:1}
+.win.full .vbtn.back{display:flex}.win.full .vbtn.fs{display:none}
+.win.full .player .rail2{display:none}
 .player .rail2{width:330px;flex:none;display:flex;flex-direction:column;background:rgba(14,15,22,.96);border-left:1px solid rgba(255,255,255,.07)}
 .player .meta{padding:16px 16px 10px}
 .player .meta b{font-size:18px;display:block;line-height:1.25}
@@ -305,7 +315,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 </div>
 <script>
 "use strict";
-const VERSION = "1.0";
+const VERSION = "1.1";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -664,14 +674,15 @@ function topWin() { return WINS.filter(w => !w.min).sort((a, b) => (+b.el.style.
 function closeWin(w) {
   stopWin(w);
   w.el.classList.add("opening"); setTimeout(() => w.el.remove(), 170);
-  WINS.splice(WINS.indexOf(w), 1);
+  WINS.splice(WINS.indexOf(w), 1); fullCheck();
   if (FOCUS === w) { FOCUS = topWin(); if (FOCUS) focusWin(FOCUS); }
   drawBar(); drawRail(); click();
 }
-function minWin(w) { w.min = true; w.el.classList.add("min"); if (FOCUS === w) { FOCUS = topWin(); FOCUS ? focusWin(FOCUS) : (drawBar(), drawRail()); } drawRail(); }
-function unmin(w) { w.min = false; w.el.classList.remove("min"); }
+function minWin(w) { w.min = true; w.el.classList.add("min"); fullCheck(); if (FOCUS === w) { FOCUS = topWin(); FOCUS ? focusWin(FOCUS) : (drawBar(), drawRail()); } drawRail(); }
+function unmin(w) { w.min = false; w.el.classList.remove("min"); fullCheck(); }
 function toggleMax(w) { w.max = !w.max; place(w); }
-function setFull(w, on) { w.full = on; place(w); focusWin(w); if (on) toast("Theater mode · press esc (or the button at the top) to leave"); }
+function setFull(w, on) { w.full = on; place(w); focusWin(w); fullCheck(); }
+function fullCheck() { $("#pc").classList.toggle("fullon", WINS.some(x => x.full && !x.min)); }
 function stopWin(w) { try { w.yt && w.yt.destroy && w.yt.destroy(); } catch (e) {} w.yt = null; }
 function renderWin(w) {
   const A = VIEWS[w.app]; if (!A) return;
@@ -684,7 +695,7 @@ function renderWin(w) {
   if (A.after) A.after(w.st, w);
 }
 function navTo(w, st) { w.hist.push(w.st); w.st = st; renderWin(w); }
-function navBack(w) { if (!w.hist.length) return; w.st = w.hist.pop(); if (w.full) setFull(w, false); renderWin(w); }
+function navBack(w) { if (w.full) { setFull(w, false); return; } if (!w.hist.length) return; w.st = w.hist.pop(); renderWin(w); }
 function refreshApp(id) { const w = WINS.find(x => x.app === id); if (w) { const el = w.el.querySelector(".pane"); const top = el ? el.scrollTop : 0; renderWin(w); const n = w.el.querySelector(".pane"); if (n) n.scrollTop = top; } }
 const winOf = el => { const e = el.closest(".win"); return e ? WINS.find(w => "w" + w.id === e.id) : null; };
 
@@ -759,7 +770,7 @@ function showMenu(kind, x) {
     <button data-menu="lock">${ic(I.lock)}Lock screen</button><button data-menu="sleep">${ic(I.moon)}Close the lid</button><button data-menu="restart">${ic(I.restart)}Restart</button>`;
   else { const w = FOCUS; if (!w) { closeOverlays(); return; }
     m.innerHTML = `<button data-menu="wmin">${ic(I.min)}Minimise</button><button data-menu="wmax">${ic(w.max ? I.unmax : I.max)}${w.max ? "Restore size" : "Maximise"}</button>
-      <button data-menu="wfull">${ic(I.full)}Theater mode</button><hr><button data-menu="wclose">${ic(I.x)}Close ${esc(appOf(w.app).name)}</button><button data-menu="wall">${ic(I.trash)}Close all windows</button>`; }
+      <button data-menu="wfull">${ic(I.full)}Full screen</button><hr><button data-menu="wclose">${ic(I.x)}Close ${esc(appOf(w.app).name)}</button><button data-menu="wall">${ic(I.trash)}Close all windows</button>`; }
   m.style.left = x + "px"; m.style.top = "40px"; m.classList.add("on");
 }
 function drawCC() {
@@ -882,11 +893,12 @@ const vItem = (it, app = "tube") => `<button class="card" data-play='${esc(JSON.
 const row3 = x => ({ id: x[0], title: x[1], sub: x[2] });
 const tvBtn = cmd => `<button class="pill" data-tv="${esc(cmd)}">${ic(I.tv)}Send to the TV</button>`;
 
+const vbtns = () => `<button class="vbtn fs" data-act="theater">${ic(I.full, 2.2)}Full screen</button><button class="vbtn back" data-act="theater">${ic(I.back, 2.6)}Back</button>`;
 // a YouTube player inside a window (Tube + Movies)
 function playerHTML(st, extra) {
-  return `<div class="player"><div class="vbox"><div id="vp${st._w}"></div></div>
+  return `<div class="player"><div class="vbox"><div id="vp${st._w}"></div>${vbtns()}</div>
     <div class="rail2"><div class="meta"><b>${esc(st.title)}</b><span>${esc(st.sub || "")}</span></div>
-      <div class="acts"><button class="pill" data-act="theater">${ic(I.full)}Theater</button>${tvBtn((st.app === "movies" ? "movie " : "") + "https://youtu.be/" + st.id)}</div>
+      <div class="acts"><button class="pill" data-act="theater">${ic(I.full)}Full screen</button>${tvBtn((st.app === "movies" ? "movie " : "") + "https://youtu.be/" + st.id)}</div>
       <div class="more" id="more${st._w}">${extra || ""}</div></div></div>`;
 }
 function startVideo(w) {
@@ -999,8 +1011,8 @@ const chCard = c => `<button class="card" data-ch="${esc(c.name)}"><div class="t
 VIEWS.live = {
   sub: st => st.v === "play" ? st.ch : "",
   render(st, w) {
-    if (st.v === "play") return `<div class="player"><div class="vbox"><iframe src="https://player.twitch.tv/?channel=${enc(st.ch)}&parent=${HOST}&autoplay=true&muted=false" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
-      <div class="rail2"><div class="meta"><b>${esc(st.ch)}</b><span>Live on Twitch</span></div><div class="acts"><button class="pill" data-act="theater">${ic(I.full)}Theater</button>${tvBtn("live " + st.ch)}</div>
+    if (st.v === "play") return `<div class="player"><div class="vbox"><iframe src="https://player.twitch.tv/?channel=${enc(st.ch)}&parent=${HOST}&autoplay=true&muted=false" allow="autoplay"></iframe>${vbtns()}</div>
+      <div class="rail2"><div class="meta"><b>${esc(st.ch)}</b><span>Live on Twitch</span></div><div class="acts"><button class="pill" data-act="theater">${ic(I.full)}Full screen</button>${tvBtn("live " + st.ch)}</div>
       <iframe class="chat" src="https://www.twitch.tv/embed/${enc(st.ch)}/chat?parent=${HOST}&darkpopout"></iframe></div></div>`;
     return `<div class="pane"><form class="srch" data-search="live">${ic(I.search)}<input placeholder="Type a Twitch channel name"></form>
       <h3>Live now</h3><div class="grid" id="lnow${w.id}"><div class="empty">Checking who's live…</div></div>
