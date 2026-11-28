@@ -410,7 +410,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
    phone's scripts: they send #in:… (battery, alerts, radar, buttons),
    the page posts back over the phone's private https line.
    ===================================================================== */
-const VERSION = "1.8";
+const VERSION = "1.9";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -556,9 +556,19 @@ function msgIn(k, v) {
   if (k === "mt") { if (v && v !== MS.tok) { MS.tok = v; MS.me = v.split(".")[0]; MS.err = ""; setTimeout(() => mLoad(), 0); } return true; }
   if (k === "mu") { if (!MS.threads) { MS.unread = +v || 0; msgUi(); } return true; }
   if (k === "lm") { const q = new URLSearchParams(v); if (q.get("lm") === "new") mLoad(q.get("k") || ""); else mLoad(); return true; }
-  if (k === "mf") { const i = v.indexOf("~"), key = i < 0 ? v : v.slice(0, i), name = i < 0 ? "" : v.slice(i + 1);
-    if (mKey(key)) { MS.find = null; if (name) { MS.names[key] = name; mApi("/v1/name", { k: key, name }).catch(() => {}); } msgOpenChat(key); } else { MS.find = { q: MS.find ? MS.find.q : "", none: 1 }; msgUi(); }
-    return true; }
+  if (k === "mfl") {      // people in the region whose display name or username matches (the device answered)
+    const f = MS.find; if (!f) return true; f.heard = 1;
+    v.split("|").filter(Boolean).forEach(r => { const x = r.split("~"); mFindAdd(x[0], x[1] || "", (+x[2] || 0) + " m away"); });
+    msgUi(); return true; }
+  if (k === "mf") {       // the username lookup: a key + display name, or 0
+    const f = MS.find; if (!f) return true; f.heard = 1; f.busy = 0;
+    const i = v.indexOf("~"), key = i < 0 ? v : v.slice(0, i), name = i < 0 ? "" : v.slice(i + 1);
+    if (mKey(key)) {
+      if (name) { MS.names[key] = name; mApi("/v1/name", { k: key, name }).catch(() => {}); }
+      if (key !== MS.me && !f.list.length) { MS.find = null; msgOpenChat(key); return true; }   // the one and only: straight to the chat
+      mFindAdd(key, name, "Username match", true);
+    }
+    msgUi(); return true; }
   if (k === "mp") { MS.near = v ? v.split("|").filter(Boolean).map(r => { const f = r.split("~"); return { k: f[0], name: f[1] || "", d: +f[2] || 0 }; }).filter(p => mKey(p.k)) : [];
     MS.near.forEach(p => { if (p.name && !MS.names[p.k]) MS.names[p.k] = p.name; }); msgUi(); return true; }
   if (k === "merr") { MS.err = v; msgUi(); return true; }
@@ -632,11 +642,34 @@ async function mForget(k) {
   try { await mApi("/v1/forget", { with: k }); } catch (e) { toast("Couldn't delete that right now"); return false; }
   delete MS.chats[k]; if (MS.threads) MS.threads = MS.threads.filter(t => t.k !== k); msgUi(); return true;
 }
+// find someone by display name or username: your conversations first, then people in the region,
+// then a username lookup across all of Second Life (display names can't be looked up there: SL has no way to)
 function mFind(q) {
   q = q.trim().replace(/^@/, ""); if (!q) return;
-  MS.find = { q, busy: 1 }; msgUi();
+  MS.find = { q, busy: 1, heard: 0, self: 0, list: [] };
+  const ql = q.toLowerCase();
+  (MS.threads || []).forEach(t => { if ((t.name || "").toLowerCase().includes(ql)) mFindAdd(t.k, t.name, "In your messages"); });
+  msgUi();
   send("mq=" + enc(q));
-  setTimeout(() => { if (MS.find && MS.find.busy && MS.find.q === q) { MS.find = { q, none: 1 }; msgUi(); } }, 15000);
+  setTimeout(() => { const f = MS.find; if (f && f.q === q && f.busy) { f.busy = 0; if (!f.heard) f.noans = 1; msgUi(); } }, 15000);
+}
+function mFindAdd(k, name, sub, top) {
+  const f = MS.find; if (!f || !mKey(k)) return;
+  if (k === MS.me) { f.self = 1; return; }
+  if (name && !MS.names[k]) MS.names[k] = name;
+  if (f.list.some(x => x.k === k)) return;
+  const row = { k, name: name || mName(k), sub };
+  top ? f.list.unshift(row) : f.list.push(row);
+}
+// the search results, for both pages (row = the page's own person-row maker)
+function mFindHtml(row) {
+  const f = MS.find; if (!f) return `<div class="ms-hint">Type their name and press Enter: their display name works for people in this region and people you've messaged; their username works for anyone in Second Life. Or pick someone below.</div>`;
+  let out = f.list.length ? `<div class="ms-lab">Results for “${esc(f.q)}”</div>` + f.list.map(p => row(p.k, p.name, p.sub)).join("") : "";
+  if (f.busy) out += `<div class="ms-li-note">Looking for <b>${esc(f.q)}</b>…</div>`;
+  else if (f.noans) out += `<div class="empty">Your ${typeof LOCKED === "undefined" ? "phone" : "laptop"} didn't answer. Make sure the <b>6_Lumen_Messages</b> script is in it and running.</div>`;
+  else if (f.self && !f.list.length) out += `<div class="empty">That's you 🙂 Search for someone else to message.</div>`;
+  else if (!f.list.length) out += `<div class="empty">No one called <b>${esc(f.q)}</b> was found. If they're not in this region, use their <b>username</b> (the name under their display name in their profile).</div>`;
+  return out;
 }
 function mNear() { send("mp=1"); }
 const mName = k => MS.names[k] || (MS.chats[k] && MS.chats[k].other.name) || "Second Life resident";
@@ -886,13 +919,11 @@ function msThreads() {
   if (!MS.threads.length) return err + `<div class="empty"><b>No messages yet</b><br><br>Tap ${ic(I.compose)} to start one. ${about}</div>`;
   return err + MS.threads.map(t => `<button class="ms-row${t.unread ? " un" : ""}" data-mchat="${t.k}">${mAv(t.k, t.name)}<div class="tx"><div class="l1"><b>${esc(t.name || mName(t.k))}</b><time>${esc(mTime(t.last.t))}</time></div><span>${t.last.mine ? "You: " : ""}${esc(t.last.body)}</span></div></button>`).join("");
 }
-SCR.mnew = () => `<div class="scr">${hd("New message")}<form class="srch" data-search="mfind">${ic(I.person)}<input placeholder="To: their SL username" autocomplete="off" spellcheck="false"></form><div class="body ms-nb">${msNewBody()}</div></div>`;
+SCR.mnew = () => `<div class="scr">${hd("New message")}<form class="srch" data-search="mfind">${ic(I.person)}<input placeholder="To: their name or username" autocomplete="off" spellcheck="false"></form><div class="body ms-nb">${msNewBody()}</div></div>`;
 AFTER.mnew = () => { MS.find = null; MS.near = null; mNear(); };
 function msNewBody() {
-  const f = MS.find, row = (k, name, sub) => `<button class="ms-row" data-mchat="${k}">${mAv(k, name, "sm")}<div class="tx"><b>${esc(name || mName(k))}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div></button>`;
-  let out = f && f.busy ? `<div class="empty">Looking for <b>${esc(f.q)}</b>…</div>`
-    : f && f.none ? `<div class="empty">No one called <b>${esc(f.q)}</b> was found. Use their username (like <b>jojo.resident</b>, or just <b>jojo</b>), not their display name.</div>`
-    : `<div class="ms-hint">Type their Second Life username and press Enter, or pick someone below.</div>`;
+  const row = (k, name, sub) => `<button class="ms-row" data-mchat="${k}">${mAv(k, name, "sm")}<div class="tx"><b>${esc(name || mName(k))}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div></button>`;
+  let out = mFindHtml(row);
   out += `<div class="ms-lab">Nearby<button data-mact="near">Refresh</button></div>`;
   out += MS.near === null ? `<div class="ms-li-note">Looking around…</div>` : MS.near.length ? MS.near.map(p => row(p.k, p.name, p.d + " m away")).join("") : `<div class="ms-li-note">No one else is in this region right now.</div>`;
   if (MS.threads && MS.threads.length) out += `<div class="ms-lab">Recent</div>` + MS.threads.slice(0, 8).map(t => row(t.k, t.name, "")).join("");
