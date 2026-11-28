@@ -255,6 +255,59 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
 .ccnp .art{width:52px;height:52px;border-radius:12px;background:#333 center/cover}
 .ccnp .tx{flex:1;min-width:0}.ccnp b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ccnp span{font-size:13px;color:var(--dim)}
 .cchint{text-align:center;font-size:13px;color:var(--faint);margin-top:6px}
+/* ---------- Messages ---------- */
+.ico{position:relative}
+.mbadge{position:absolute;top:-6px;right:-6px;min-width:24px;height:24px;padding:0 7px;border-radius:12px;background:#ff3b30;color:#fff;font-size:13.5px;font-weight:800;font-style:normal;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px rgba(0,0,0,.2)}
+.mbadge.no{display:none}
+.mav{width:52px;height:52px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:800;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.25)}
+.mav.sm{width:40px;height:40px;font-size:17px}.mav.xs{width:34px;height:34px;font-size:15px}.mav.big{width:84px;height:84px;font-size:34px;margin:0 auto 12px}
+.ms-row{display:flex;align-items:center;gap:13px;width:100%;padding:11px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);position:relative}
+.ms-row .tx{flex:1;min-width:0}
+.ms-row .l1{display:flex;align-items:baseline;gap:8px}
+.ms-row b{flex:1;font-size:16.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.ms-row time{font-size:13px;color:var(--faint);flex-shrink:0}
+.ms-row span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--dim);line-height:1.35;margin-top:2px}
+.ms-row.un span{color:var(--ink)}
+.ms-row.un::before{content:"";position:absolute;left:-15px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:#0a84ff}
+.ms-lab{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);margin:22px 2px 4px}
+.ms-lab button{font-size:13px;font-weight:700;letter-spacing:0;text-transform:none;color:var(--accent)}
+.ms-hint{font-size:14px;color:var(--dim);line-height:1.45;padding:0 2px}
+.ms-li-note{font-size:14px;color:var(--faint);padding:10px 2px}
+.empty svg{width:17px;height:17px;vertical-align:-3px}
+.chat .ms-hd{display:flex;align-items:center;gap:10px;padding:2px 16px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+.ms-hd .bk{margin-left:0}
+.ms-hd .who{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.ms-hd .who b{font-size:14px;font-weight:600;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ms-hd .who small{font-size:11px;font-weight:600;color:var(--faint);margin-top:-3px}
+.ms-hd .round{width:38px;height:38px}
+.ms-bub{flex:1;overflow-y:auto;padding:12px 14px 8px;display:flex;flex-direction:column;gap:3px}
+.ms-b{max-width:76%;padding:9px 14px;border-radius:20px;font-size:16px;line-height:1.36;overflow-wrap:anywhere;user-select:text;animation:mbIn .28s var(--ease) both}
+@keyframes mbIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+.ms-b.me{align-self:flex-end;background:linear-gradient(180deg,#3593ff,#0a6cf0);color:#fff}
+.ms-b.me.im{background:linear-gradient(180deg,#3bd16a,#1f9e45)}
+.ms-b.them{align-self:flex-start;background:rgba(255,255,255,.16)}
+.ms-b.me.tail{border-bottom-right-radius:6px;margin-bottom:6px}.ms-b.them.tail{border-bottom-left-radius:6px;margin-bottom:6px}
+.ms-b.pend{opacity:.6}.ms-b.fail{background:#6b2b30}
+.ms-st{align-self:flex-end;font-size:11.5px;font-weight:600;color:var(--faint);margin:-2px 4px 6px}
+.ms-st.bad{color:#ff6961}
+.ms-when{align-self:center;font-size:11.5px;font-weight:600;color:var(--faint);margin:10px 0 6px}
+.ms-typ{display:flex;gap:5px;padding:14px 15px}
+.ms-typ i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.65);animation:mtyp 1.2s infinite}
+.ms-typ i:nth-child(2){animation-delay:.2s}.ms-typ i:nth-child(3){animation-delay:.4s}
+@keyframes mtyp{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.ms-note{margin:auto;text-align:center;color:var(--dim);font-size:14.5px;line-height:1.45;padding:0 30px}
+.ms-note b{display:block;color:#fff;font-size:19px;margin-bottom:6px}
+.ms-in{display:flex;align-items:center;gap:8px;padding:8px 12px 46px}
+.ms-in input{flex:1;min-width:0;height:44px;border-radius:22px;padding:0 17px;background:rgba(255,255,255,.1);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);font-size:16px;user-select:text}
+.ms-in input::placeholder{color:var(--faint)}
+.ms-in .snd{width:44px;height:44px;border-radius:50%;background:#0a84ff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ms-in .snd svg{width:22px;height:22px}
+#mban{position:absolute;left:14px;right:14px;top:12px;z-index:71;border-radius:26px;padding:14px 16px;background:rgba(24,24,30,.92);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(-140%);transition:transform .5s var(--spring);display:flex;gap:13px;align-items:center;text-align:left}
+#mban.on{transform:none}
+#mban .tx{flex:1;min-width:0}
+#mban small{font-size:12px;color:var(--faint);font-weight:600}
+#mban b{display:block;font-size:16px;margin-top:1px}
+#mban span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--dim);line-height:1.35}
 /* ---------- nearby banner ---------- */
 #near{position:absolute;left:14px;right:14px;top:12px;z-index:70;border-radius:26px;padding:15px 16px;background:rgba(24,24,30,.9);-webkit-backdrop-filter:blur(30px);backdrop-filter:blur(30px);box-shadow:0 18px 40px rgba(0,0,0,.5);transform:translateY(-140%);transition:transform .5s var(--spring);display:flex;flex-direction:column;gap:12px}
 #near.on{transform:none}
@@ -340,6 +393,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
   <div id="cc"></div>
   <div id="near"><div class="row"><div class="av">N</div><div style="flex:1;min-width:0"><small>NEARBY · JUST NOW</small><b></b><span></span></div></div>
     <div class="acts"><button class="pill" data-act="nradar">Show on radar</button><button class="pill" data-act="nprof">Profile</button></div></div>
+  <button id="mban" data-mact="ban"></button>
   <div id="sheet"></div>
   <div id="volhud"><i></i></div>
   <div class="toast" id="toast"></div>
@@ -356,7 +410,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
    phone's scripts: they send #in:… (battery, alerts, radar, buttons),
    the page posts back over the phone's private https line.
    ===================================================================== */
-const VERSION = "1.7";
+const VERSION = "1.8";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -408,6 +462,8 @@ const WALLS = [["lumen", "lumen"], ["aurora", "Aurora"], ["sunset", "Sunset"], [
 /* ---------- icons (original line art) ---------- */
 const ic = (d, sw = 2) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>`;
 const I = {
+  msgs: "M12 4c4.97 0 9 3.13 9 7s-4.03 7-9 7c-1.1 0-2.15-.15-3.12-.43L4 19.5l1.3-3.7C3.85 14.5 3 12.85 3 11c0-3.87 4.03-7 9-7z",
+  compose: "M4 20h4.5L19.5 9 15 4.5 4 15.5z M13.5 6l4.5 4.5", trash: "M5 7h14 M10 11v6 M14 11v6 M6 7l1 13h10l1-13 M9 7V4h6v3",
   market: "M5 8h14l-1.2 12H6.2z M9 8V6.5a3 3 0 0 1 6 0V8", cart: "M3 4h2l2.4 11h10.2L20 7H6.3 M9 20a1 1 0 1 0 0-.01 M17 20a1 1 0 1 0 0-.01",
   ddown: "M6 9l6 6 6-6", eq: "M5 20V10 M10 20V4 M15 20v-7 M20 20V8",
   tube: "M8 6.5v11l9-5.5z", music: "M9 18V6l10-2v12 M9 18a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0z M19 16a2.5 2.5 0 1 1-5 0a2.5 2.5 0 0 1 5 0z",
@@ -432,9 +488,9 @@ const APPS = [
   { id: "theater", name: "Theater", bg: G("#ffd36e", "#ff5a36") }, { id: "web", name: "Browser", bg: G("#62d2ff", "#1a5cff") },
   { id: "ambient", name: "Ambient", bg: G("#2a3d66", "#0b1022") }, { id: "settings", name: "Settings", bg: G("#5f6b85", "#252b3a") },
   { id: "map", name: "Map", bg: G("#2fd18b", "#0a6b48") }, { id: "radar", name: "Radar", bg: G("#7cc4ff", "#1a3a8a") },
-  { id: "market", name: "Market", bg: G("#4fe3d6", "#0b6fa3") }
+  { id: "market", name: "Market", bg: G("#4fe3d6", "#0b6fa3") }, { id: "msgs", name: "Messages", bg: G("#6ff08a", "#12a84a") }
 ];
-const appIco = (a, big) => `<div class="ico" style="background:${a.bg}">${ic(I[a.id], 2)}</div>`;
+const appIco = (a, big) => `<div class="ico" style="background:${a.bg}">${ic(I[a.id], 2)}${a.id === "msgs" ? `<i class="mbadge js-mbadge${MS.unread ? "" : " no"}">${MS.unread > 99 ? "99+" : MS.unread}</i>` : ""}</div>`;
 
 /* ---------- saved settings ---------- */
 const DEF = { color: "graphite", cable: "white", wall: "lumen", wp: "", al: 1, ar: 20, as: 1, alv: 0, quiet: 0, vol: 80, bright: 100,
@@ -450,7 +506,7 @@ const save = () => { try { localStorage.setItem("lumenPhone", JSON.stringify(S))
 let CB = ""; try { CB = localStorage.getItem("lumenPhoneCb") || ""; } catch (e) {}
 // settings go both ways (the https line + the page address, which the script also reads);
 // one-off actions (plug, Send to TV, hide, profile…) go once, or a toggle would cancel itself
-const ONCE = /^(plug|tv|hide|prof|mute|unmute|view)=/;
+const ONCE = /^(plug|tv|hide|prof|mute|unmute|view|mq|mim|mp|mreg)=/;
 function send(body) {
   if (CB) fetch(CB, { method: "POST", mode: "no-cors", body }).catch(() => {});
   if (CB && ONCE.test(body)) return;
@@ -464,6 +520,7 @@ function readIn() {
   const dec = x => { try { return decodeURIComponent(x || ""); } catch (e) { return x || ""; } };
   for (const part of raw.slice(3).split("&")) {
     const i = part.indexOf("="), k = i < 0 ? part : part.slice(0, i), v = i < 0 ? "" : dec(part.slice(i + 1));
+    if (msgIn(k, v)) continue;
     if (k === "u" && /^https:\/\/[a-z0-9.-]+\.secondlife\.io(:\d+)?\//i.test(v)) { CB = v; try { localStorage.setItem("lumenPhoneCb", v); } catch (e) {} reportAll(); }
     else if (k === "bat") setBattery(+v, null);
     else if (k === "chg") setBattery(null, +v);
@@ -484,6 +541,147 @@ function readIn() {
 addEventListener("hashchange", readIn);
 function reportAll() { send(`c=${enc(S.color)}&cc=${enc(S.cable)}&al=${S.al}&ar=${S.ar}&as=${S.as}&alv=${S.alv}&q=${S.quiet}`); }
 const enc = encodeURIComponent;
+
+/* ---------- lumen Messages core (shared with the lumen Laptop) ----------
+   Messages go through the lumen relay (a small server online). The device's Messages script signs
+   this screen in: it hands over a pass (mt) and the relay's address (mr). The relay pings the script
+   when something arrives (lm); the screen then fetches the rest straight from the relay.
+   Someone without a lumen device gets the message as a normal Second Life IM (mim → the script).
+   Each page supplies: msgUi(k), msgBanner(thread), msgVisible(), msgOpenChat(k). */
+const MS = { tok: "", relay: "", me: "", threads: null, unread: 0, open: "", chats: {}, names: {}, near: null, find: null, im: {}, err: "", pollT: 0, typT: 0 };
+try { MS.im = JSON.parse(localStorage.getItem("lumenPhone.msgim") || "{}"); } catch (e) {}
+const mKey = k => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(k || "");
+function msgIn(k, v) {
+  if (k === "mr") { if (/^https:\/\/[a-z0-9.-]+$/i.test(v)) MS.relay = v; return true; }
+  if (k === "mt") { if (v && v !== MS.tok) { MS.tok = v; MS.me = v.split(".")[0]; MS.err = ""; setTimeout(() => mLoad(), 0); } return true; }
+  if (k === "mu") { if (!MS.threads) { MS.unread = +v || 0; msgUi(); } return true; }
+  if (k === "lm") { const q = new URLSearchParams(v); if (q.get("lm") === "new") mLoad(q.get("k") || ""); else mLoad(); return true; }
+  if (k === "mf") { const i = v.indexOf("~"), key = i < 0 ? v : v.slice(0, i), name = i < 0 ? "" : v.slice(i + 1);
+    if (mKey(key)) { MS.find = null; if (name) { MS.names[key] = name; mApi("/v1/name", { k: key, name }).catch(() => {}); } msgOpenChat(key); } else { MS.find = { q: MS.find ? MS.find.q : "", none: 1 }; msgUi(); }
+    return true; }
+  if (k === "mp") { MS.near = v ? v.split("|").filter(Boolean).map(r => { const f = r.split("~"); return { k: f[0], name: f[1] || "", d: +f[2] || 0 }; }).filter(p => mKey(p.k)) : [];
+    MS.near.forEach(p => { if (p.name && !MS.names[p.k]) MS.names[p.k] = p.name; }); msgUi(); return true; }
+  if (k === "merr") { MS.err = v; msgUi(); return true; }
+  return false;
+}
+async function mApi(path, body) {
+  if (!MS.tok || !MS.relay) throw new Error("off");
+  const h = { Authorization: "Bearer " + MS.tok };
+  const r = await fetch(MS.relay + path, body === undefined ? { headers: h } : { method: "POST", headers: Object.assign(h, { "Content-Type": "application/json" }), body: JSON.stringify(body) });
+  if (r.status === 401) { MS.tok = ""; send("mreg=1"); throw new Error("401"); }
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || "error " + r.status);
+  return j;
+}
+async function mLoad(newFrom) {
+  if (!MS.tok || !MS.relay) return;
+  try {
+    const j = await mApi("/v1/threads");
+    MS.threads = j.threads || []; MS.err = "";
+    MS.threads.forEach(t => { if (t.name) MS.names[t.k] = t.name; });
+    MS.unread = MS.threads.reduce((a, t) => a + (MS.open === t.k && msgVisible() ? 0 : t.unread), 0);
+    if (newFrom) { const t = MS.threads.find(x => x.k === newFrom);
+      if (t && !(MS.open === newFrom && msgVisible())) { mDing(); msgBanner(t); } }
+    if (MS.open) await mChat(MS.open);
+  } catch (e) { if (e.message !== "401") MS.err = "Can't reach lumen Messages right now."; }
+  msgUi();
+}
+async function mChat(k) {
+  MS.open = k;
+  const c = MS.chats[k] || (MS.chats[k] = { msgs: null, other: { k, name: MS.names[k] || "", lumen: null }, typing: false });
+  try {
+    const j = await mApi("/v1/msgs?with=" + k);
+    const keep = (c.msgs || []).filter(m => m.pend || m.fail);
+    c.msgs = j.msgs.concat(keep); c.other = j.other; c.typing = j.typing;
+    if (j.other.name) MS.names[k] = j.other.name;
+    const t = MS.threads && MS.threads.find(x => x.k === k);
+    if (t && t.unread) { MS.unread = Math.max(0, MS.unread - t.unread); t.unread = 0; }
+  } catch (e) { if (!c.msgs) c.msgs = []; }
+  msgUi(k);
+}
+function mPoll() {
+  clearTimeout(MS.pollT);
+  if (!MS.open) return;
+  MS.pollT = setTimeout(async () => { if (MS.open && msgVisible()) await mChat(MS.open); mPoll(); }, 6000);
+}
+function mClose() { MS.open = ""; clearTimeout(MS.pollT); }
+async function mSend(k, text) {
+  text = String(text || "").trim().slice(0, 1000);
+  if (!text) return;
+  if (!MS.tok) { toast("lumen Messages is still connecting…"); return; }
+  const c = MS.chats[k] || (MS.chats[k] = { msgs: [], other: { k, name: MS.names[k] || "", lumen: null }, typing: false });
+  c.msgs = c.msgs || [];
+  const m = { id: "p" + Date.now(), mine: true, body: text, t: Math.floor(Date.now() / 1000), rd: 0, pend: 1 };
+  c.msgs.push(m); msgUi(k);
+  try {
+    const j = await mApi("/v1/send", { to: k, body: text, name: MS.names[k] || "" });
+    m.id = j.id; m.t = j.t; delete m.pend;
+    c.other.lumen = j.lumen;
+    if (!j.lumen) {        // no lumen phone or laptop: it goes to them as a normal SL IM too
+      MS.im[j.id] = 1; const ks = Object.keys(MS.im); if (ks.length > 300) delete MS.im[ks[0]];
+      try { localStorage.setItem("lumenPhone.msgim", JSON.stringify(MS.im)); } catch (e) {}
+      send("mim=" + enc(k + "~" + text));
+    }
+  } catch (e) { delete m.pend; m.fail = 1; }
+  msgUi(k);
+  mLoad();
+}
+function mRetry(k, id) { const c = MS.chats[k]; if (!c) return; const m = c.msgs.find(x => String(x.id) === String(id)); if (!m) return; c.msgs.splice(c.msgs.indexOf(m), 1); mSend(k, m.body); }
+function mTyping(k) { const n = Date.now(); if (n - MS.typT < 4000 || !MS.tok) return; MS.typT = n; mApi("/v1/typing", { to: k }).catch(() => {}); }
+async function mForget(k) {
+  try { await mApi("/v1/forget", { with: k }); } catch (e) { toast("Couldn't delete that right now"); return false; }
+  delete MS.chats[k]; if (MS.threads) MS.threads = MS.threads.filter(t => t.k !== k); msgUi(); return true;
+}
+function mFind(q) {
+  q = q.trim().replace(/^@/, ""); if (!q) return;
+  MS.find = { q, busy: 1 }; msgUi();
+  send("mq=" + enc(q));
+  setTimeout(() => { if (MS.find && MS.find.busy && MS.find.q === q) { MS.find = { q, none: 1 }; msgUi(); } }, 15000);
+}
+function mNear() { send("mp=1"); }
+const mName = k => MS.names[k] || (MS.chats[k] && MS.chats[k].other.name) || "Second Life resident";
+function mAv(k, name, cls = "") {
+  const h = parseInt((k || "0").slice(0, 6), 16) % 360 || 210, n = (name || mName(k)).trim();
+  return `<div class="mav ${cls}" style="background:linear-gradient(140deg,hsl(${h} 85% 64%),hsl(${(h + 40) % 360} 70% 40%))">${esc((n[0] || "?").toUpperCase())}</div>`;
+}
+function mTime(t, full) {
+  const d = new Date(t * 1000), n = new Date(), hm = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (d.toDateString() === n.toDateString()) return hm;
+  const y = new Date(n.getTime() - 864e5);
+  if (d.toDateString() === y.toDateString()) return full ? "Yesterday " + hm : "Yesterday";
+  if (n - d < 6 * 864e5) return d.toLocaleDateString([], { weekday: "long" }) + (full ? " " + hm : "");
+  return d.toLocaleDateString([], { month: "short", day: "numeric" }) + (full ? " " + hm : "");
+}
+// the bubbles of one conversation (both pages use the same markup; their CSS sizes it)
+function mBubbles(k) {
+  const c = MS.chats[k];
+  if (!c || !c.msgs) return `<div class="ms-note">Loading…</div>`;
+  if (!c.msgs.length) return `<div class="ms-note">${mAv(k, "", "big")}<b>${esc(mName(k))}</b>${c.other.lumen === false ? "They don't have a lumen phone or laptop yet, so your messages reach them as a normal Second Life IM." : "Say hello 👋"}</div>`;
+  let out = "", lastT = 0, lastMine = -1;
+  c.msgs.forEach((m, i) => { if (m.mine) lastMine = i; });
+  c.msgs.forEach((m, i) => {
+    if (m.t - lastT > 900) out += `<div class="ms-when">${esc(mTime(m.t, true))}</div>`;
+    lastT = m.t;
+    const nx = c.msgs[i + 1], tail = !nx || nx.mine !== m.mine || nx.t - m.t > 900;
+    out += `<div class="ms-b ${m.mine ? "me" : "them"}${tail ? " tail" : ""}${m.pend ? " pend" : ""}${m.fail ? " fail" : ""}${MS.im[m.id] ? " im" : ""}">${esc(m.body).replace(/\n/g, "<br>")}</div>`;
+    if (m.fail) out += `<button class="ms-st bad" data-mretry="${esc(String(m.id))}">Not sent · tap to try again</button>`;
+    else if (i === lastMine && m.mine) out += `<div class="ms-st">${m.pend ? "Sending…" : MS.im[m.id] ? "Sent as an SL IM" : m.rd ? "Read" : "Delivered"}</div>`;
+  });
+  if (c.typing) out += `<div class="ms-b them tail ms-typ"><i></i><i></i><i></i></div>`;
+  return out;
+}
+let mAC = null;
+function mDing() {
+  if (typeof S !== "undefined" && S.quiet) return;
+  try {
+    mAC = mAC || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = mAC.currentTime, g = mAC.createGain(); g.connect(mAC.destination);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(.16, t0 + .01); g.gain.exponentialRampToValueAtTime(.001, t0 + .55);
+    [[1318.5, 0], [1760, .09]].forEach(([f, d]) => { const o = mAC.createOscillator(); o.type = "sine"; o.frequency.value = f; o.connect(g); o.start(t0 + d); o.stop(t0 + .6); });
+  } catch (e) {}
+}
+/* ---------- end of lumen Messages core ---------- */
+
 
 /* ---------- colours ---------- */
 const hexOf = n => { const c = COLORS.find(x => x[0] === String(n).toLowerCase()); if (c) return c[1]; const h = String(n).replace("#", ""); return /^[0-9a-f]{6}$/i.test(h) ? "#" + h : "#33363d"; };
@@ -605,6 +803,7 @@ const AFTER = {};
 let lastView = "";
 function leaveView(next) {      // stop what the last screen was doing
   if (lastView === next) return;
+  if (lastView === "chat") mClose();
   if (["tubeplay", "movieplay"].includes(lastView)) vStop();
   if (["map", "radar"].includes(lastView) && !["map", "radar"].includes(next)) send("view=none");
   if (["map", "radar"].includes(next) && !["map", "radar"].includes(lastView)) send("view=" + next);
@@ -637,7 +836,7 @@ SCR.home = () => {
      <div style="min-width:0"><b>${esc(c.title)}</b><span>${c.app === "movies" ? "Movies" : "Tube"}${c.dur ? " · " + Math.max(1, Math.round((c.dur - c.pos) / 60)) + " min left" : ""}</span></div></div></button>` : "";
   return `<div class="scr home"><div class="body">${musicW()}${cw}
     <div class="apps">${APPS.map(a => `<button class="app" data-go="${a.id}">${appIco(a)}<span>${a.name}</span></button>`).join("")}</div></div>
-    <div class="dock">${["tube", "music", "movies", "web"].map(id => APPS.find(a => a.id === id)).map(a => `<button class="app" data-go="${a.id}" aria-label="${a.name}">${appIco(a)}</button>`).join("")}</div></div>`;
+    <div class="dock">${["msgs", "tube", "music", "web"].map(id => APPS.find(a => a.id === id)).map(a => `<button class="app" data-go="${a.id}" aria-label="${a.name}">${appIco(a)}</button>`).join("")}</div></div>`;
 };
 
 /* home music widget: what's playing, with a drop-down to change the song */
@@ -673,6 +872,78 @@ function hmRefresh() {            // redraw the widget in place, keeping the lis
   const dd = w.querySelector(".hm-dd"), top = dd ? dd.scrollTop : 0;
   w.outerHTML = musicW();
   const nd = $(".home .hm-dd"); if (nd) { nd.style.animation = "none"; nd.scrollTop = top; }
+}
+
+
+/* ---------- Messages ---------- */
+SCR.msgs = () => `<div class="scr">${hd("Messages", `<button class="round" data-mact="new" aria-label="New message">${ic(I.compose)}</button>`)}<div class="body ms-th">${msThreads()}</div></div>`;
+AFTER.msgs = () => mLoad();
+function msThreads() {
+  const about = "Message anyone in Second Life. If they have a lumen phone or laptop it arrives there like a text; if not, it reaches them as a normal SL IM.";
+  if (!MS.tok && !MS.threads) return `<div class="empty">${MS.err ? esc(MS.err) : "<b>Connecting to lumen Messages…</b>"}<br><br>${about}</div>`;
+  if (!MS.threads) return `<div class="empty">Loading your messages…</div>`;
+  const err = MS.err ? `<div class="empty" style="margin-bottom:12px">${esc(MS.err)}</div>` : "";
+  if (!MS.threads.length) return err + `<div class="empty"><b>No messages yet</b><br><br>Tap ${ic(I.compose)} to start one. ${about}</div>`;
+  return err + MS.threads.map(t => `<button class="ms-row${t.unread ? " un" : ""}" data-mchat="${t.k}">${mAv(t.k, t.name)}<div class="tx"><div class="l1"><b>${esc(t.name || mName(t.k))}</b><time>${esc(mTime(t.last.t))}</time></div><span>${t.last.mine ? "You: " : ""}${esc(t.last.body)}</span></div></button>`).join("");
+}
+SCR.mnew = () => `<div class="scr">${hd("New message")}<form class="srch" data-search="mfind">${ic(I.person)}<input placeholder="To: their SL username" autocomplete="off" spellcheck="false"></form><div class="body ms-nb">${msNewBody()}</div></div>`;
+AFTER.mnew = () => { MS.find = null; MS.near = null; mNear(); };
+function msNewBody() {
+  const f = MS.find, row = (k, name, sub) => `<button class="ms-row" data-mchat="${k}">${mAv(k, name, "sm")}<div class="tx"><b>${esc(name || mName(k))}</b>${sub ? `<span>${esc(sub)}</span>` : ""}</div></button>`;
+  let out = f && f.busy ? `<div class="empty">Looking for <b>${esc(f.q)}</b>…</div>`
+    : f && f.none ? `<div class="empty">No one called <b>${esc(f.q)}</b> was found. Use their username (like <b>jojo.resident</b>, or just <b>jojo</b>), not their display name.</div>`
+    : `<div class="ms-hint">Type their Second Life username and press Enter, or pick someone below.</div>`;
+  out += `<div class="ms-lab">Nearby<button data-mact="near">Refresh</button></div>`;
+  out += MS.near === null ? `<div class="ms-li-note">Looking around…</div>` : MS.near.length ? MS.near.map(p => row(p.k, p.name, p.d + " m away")).join("") : `<div class="ms-li-note">No one else is in this region right now.</div>`;
+  if (MS.threads && MS.threads.length) out += `<div class="ms-lab">Recent</div>` + MS.threads.slice(0, 8).map(t => row(t.k, t.name, "")).join("");
+  return out;
+}
+const msWho = k => { const c = MS.chats[k]; return `${mAv(k, "", "xs")}<b>${esc(mName(k))}</b><small>${c && c.other.lumen === false ? "Gets your messages as SL IMs" : c && c.other.lumen ? "lumen" : ""}</small>`; };
+SCR.chat = a => `<div class="scr chat"><div class="ms-hd"><button class="bk" data-act="back" aria-label="Back">${ic(I.back, 2.6)}</button><div class="who">${msWho(a.k)}</div><button class="round" data-mact="forget" aria-label="Delete this conversation">${ic(I.trash)}</button></div>
+  <div class="ms-bub" id="msb">${mBubbles(a.k)}</div>
+  <form class="ms-in" data-msend="${a.k}"><input id="mtxt" placeholder="Message" maxlength="1000" autocomplete="off"><button class="snd" aria-label="Send">${ic(I.up, 2.6)}</button></form></div>`;
+AFTER.chat = a => { MS.open = a.k; const b = $("#msb"); if (b) b.scrollTop = b.scrollHeight; mChat(a.k); mPoll(); };
+function msDrawChat(k) {
+  const b = $("#msb"); if (!b) return;
+  const end = b.scrollHeight - b.scrollTop - b.clientHeight < 90;
+  b.innerHTML = mBubbles(k);
+  if (end) b.scrollTop = b.scrollHeight;
+  const w = $(".ms-hd .who"); if (w) w.innerHTML = msWho(k);
+}
+// the page's side of the Messages core
+function msgUi(k) {
+  document.querySelectorAll(".js-mbadge").forEach(e => { e.textContent = MS.unread > 99 ? "99+" : MS.unread; e.classList.toggle("no", !MS.unread); });
+  const s = cur();
+  if (s.name === "msgs") { const b = $(".ms-th"); if (b) b.innerHTML = msThreads(); }
+  else if (s.name === "mnew") { const b = $(".ms-nb"); if (b) b.innerHTML = msNewBody(); }
+  else if (s.name === "chat" && (!k || k === s.arg.k)) msDrawChat(s.arg.k);
+}
+const msgVisible = () => cur().name === "chat" && cur().arg.k === MS.open;
+function msgOpenChat(k) {
+  if (BAT <= 0 && !CHG) return;
+  $("#mban").classList.remove("on");
+  const s = cur();
+  if (s.name === "chat" && s.arg.k === k) return;
+  if (s.name === "chat" || s.name === "mnew") { stack[stack.length - 1] = { name: "chat", arg: { k } }; render("in"); }
+  else if (s.name === "lock") { stack = [{ name: "home", arg: {} }, { name: "msgs", arg: {} }, { name: "chat", arg: { k } }]; render("in"); }
+  else go("chat", { k });
+}
+let mbT = 0;
+function msgBanner(t) {
+  const b = $("#mban"); b.dataset.k = t.k;
+  b.innerHTML = `${mAv(t.k, t.name, "sm")}<div class="tx"><small>MESSAGES · NOW</small><b>${esc(t.name || mName(t.k))}</b><span>${esc(t.last.body)}</span></div>`;
+  b.classList.add("on"); clearTimeout(mbT); mbT = setTimeout(() => b.classList.remove("on"), 6500);
+}
+let mForgetArm = 0;
+function msgAct(a, el) {
+  if (a === "new") go("mnew");
+  else if (a === "near") { MS.near = null; msgUi(); mNear(); }
+  else if (a === "ban") { if (el.dataset.k) msgOpenChat(el.dataset.k); }
+  else if (a === "forget") {
+    const k = cur().arg.k;
+    if (Date.now() - mForgetArm > 4000) { mForgetArm = Date.now(); toast("Tap the bin again to delete this conversation"); return; }
+    mForgetArm = 0; mForget(k).then(ok => { if (ok) { toast("Conversation deleted"); back(); } });
+  }
 }
 
 /* ---------- Marketplace ----------
@@ -1105,6 +1376,9 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button,[data-act],label"); if (!t) { if (ccOpen && !e.target.closest("#cc .slid,#cc .ccgrid,#cc .ccnp")) closeCC(); return; }
   click();
   const d = t.dataset;
+  if (d.mchat) { msgOpenChat(d.mchat); return; }
+  if (d.mretry) { mRetry(cur().arg.k, d.mretry); return; }
+  if (d.mact) { msgAct(d.mact, t); return; }
   if (d.go) { if (d.go === "settings" || d.go === "map" || d.go === "radar" || d.go === "ambient") go(d.go); else go(d.go, {}); return; }
   if (d.play) { const a = JSON.parse(d.play); go(a.app === "movies" ? "movieplay" : "tubeplay", a); return; }
   if (d.st) { const st = CFG.stations.find(x => x.key === d.st); mPlayList(st.songs.map(row3), 0, st.name); return; }
@@ -1151,6 +1425,7 @@ document.addEventListener("click", e => {
   else if (a === "nprof") { $("#near").classList.remove("on"); if (nearP) send("prof=" + nearP.ref); }
 });
 document.addEventListener("input", e => {
+  if (e.target.id === "mtxt" && cur().name === "chat") mTyping(cur().arg.k);
   const r = e.target.dataset.range;
   if (r) { S[r] = +e.target.value; save(); if (r === "bright") paint(); else applyVol(); const b = e.target.parentElement.querySelector("b:last-child"); if (b && b.closest(".slid,.hm-vol")) b.textContent = S[r] + "%"; }
 });
@@ -1181,6 +1456,8 @@ function setWallpaper(raw) {
 function setPhone(c) { S.color = c; save(); paint(); send("c=" + enc(c)); rerender(); toast("Phone colour: " + nameOf(c)); }
 function setCableC(c) { S.cable = c; save(); send("cc=" + enc(c)); rerender(); toast("Cable colour: " + nameOf(c)); }
 document.addEventListener("submit", e => {
+  const mf = e.target.closest("form[data-msend]");
+  if (mf) { e.preventDefault(); const i = $("input", mf); const v = i.value; i.value = ""; mSend(mf.dataset.msend, v); return; }
   const f = e.target.closest("form[data-search]"); if (!f) return; e.preventDefault();
   const app = f.dataset.search, raw = $("input", f).value.trim(); if (!raw) return;
   if (app === "tube") { const id = ytId(raw); id ? go("tubeplay", { app: "tube", id, title: "YouTube video", sub: "" }) : (stack[stack.length - 1] = { name: "tube", arg: { q: raw } }, render("")); }
@@ -1190,6 +1467,7 @@ document.addEventListener("submit", e => {
   else if (app === "web") openWeb(webUrl(raw));
   else if (app === "wp") setWallpaper(raw);
   else if (app === "market") mpOpen("q:" + raw);
+  else if (app === "mfind") mFind(raw);
 });
 $("#homebar").addEventListener("click", () => { click(); if (ccOpen) closeCC(); else if (cur().name === "lock") go("home", {}, true); else home(); });
 $("#status").addEventListener("click", () => { ccOpen ? closeCC() : openCC(); });
@@ -1222,6 +1500,13 @@ if (P.get("demo")) {         // ?demo=1 : fake data, to look at the screens in a
   REG = { name: "Serenity Lake", gx: 1000, gy: 1000, x: 128, y: 96, face: 90 };
   PEOPLE = [{ ref: "a1", name: "Jaz Praise", d: 14, deg: 80, x: 118, y: 104, mins: 3 }, { ref: "b2", name: "Odee", d: 18, deg: -40, x: 140, y: 110, mins: 12 }, { ref: "c3", name: "Mar Caro", d: 62, deg: 150, x: 100, y: 40, mins: 30 }, { ref: "d4", name: "Yuki", d: 88, deg: 20, x: 200, y: 170, mins: 1 }];
   PCOUNT = 5;
+  const A = "3f1c2a90-1111-4abc-9def-000000000001", B = "a07e5b12-2222-4abc-9def-000000000002", n = Math.floor(Date.now() / 1000);
+  MS.tok = "demo"; MS.names[A] = "Jaz Praise"; MS.names[B] = "Odee";
+  MS.threads = [{ k: A, name: "Jaz Praise", lumen: true, unread: 2, last: { mine: false, body: "omg yes!! meet you at the club in 10?", t: n - 120 } }, { k: B, name: "Odee", lumen: false, unread: 0, last: { mine: true, body: "thank you for the help earlier", t: n - 90000 } }];
+  MS.unread = 2;
+  MS.chats[A] = { other: { k: A, name: "Jaz Praise", lumen: true }, typing: true, msgs: [{ id: 1, mine: false, body: "heyy are you coming tonight?", t: n - 600 }, { id: 2, mine: true, body: "I think so! what time does it start", t: n - 500, rd: 1 }, { id: 3, mine: false, body: "9 slt", t: n - 130 }, { id: 4, mine: false, body: "omg yes!! meet you at the club in 10?", t: n - 120 }] };
+  MS.near = [{ k: A, name: "Jaz Praise", d: 14 }, { k: "c0ffee00-3333-4abc-9def-000000000003", name: "Mar Caro", d: 62 }];
+  window.mApi = async () => { throw new Error("demo"); };
 }
 
 </script>
