@@ -410,7 +410,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;heigh
    phone's scripts: they send #in:… (battery, alerts, radar, buttons),
    the page posts back over the phone's private https line.
    ===================================================================== */
-const VERSION = "2.1";
+const VERSION = "2.2";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -556,7 +556,7 @@ function msgIn(k, v) {
   if (k === "mc") { if (/^https:\/\/[a-z0-9.-]+\.secondlife\.io(:\d+)?\//i.test(v)) { MS.cb = v; try { localStorage.setItem("lumenPhone.msgcb", v); } catch (e) {} } return true; }
   if (k === "mt") { if (v && v !== MS.tok) { MS.tok = v; MS.me = v.split(".")[0]; MS.err = ""; setTimeout(() => mLoad(), 0); } return true; }
   if (k === "mu") { if (!MS.threads) { MS.unread = +v || 0; msgUi(); } return true; }
-  if (k === "lm") { const q = new URLSearchParams(v); if (q.get("lm") === "new") mLoad(q.get("k") || ""); else mLoad(); return true; }
+  if (k === "lm") { mLoad(); return true; }
   if (k === "mfl") {      // people in the region whose display name or username matches (the device answered)
     const f = MS.find; if (!f) return true; f.heard = 1;
     v.split("|").filter(Boolean).forEach(r => { const x = r.split("~"); mFindAdd(x[0], x[1] || "", (+x[2] || 0) + " m away"); });
@@ -595,19 +595,31 @@ async function mApi(path, body) {
   if (!r.ok) throw new Error(j.error || "error " + r.status);
   return j;
 }
-async function mLoad(newFrom) {
+async function mLoad() {
   if (!MS.tok || !MS.relay) return;
   try {
     const j = await mApi("/v1/threads");
     MS.threads = j.threads || []; MS.err = "";
     MS.threads.forEach(t => { if (t.name) MS.names[t.k] = t.name; });
     MS.unread = MS.threads.reduce((a, t) => a + (MS.open === t.k && msgVisible() ? 0 : t.unread), 0);
-    if (newFrom) { const t = MS.threads.find(x => x.k === newFrom);
-      if (t && !(MS.open === newFrom && msgVisible())) { mDing(); msgBanner(t); } }
+    mNotice();
     if (MS.open) await mChat(MS.open);
   } catch (e) { if (e.message !== "401") MS.err = "Can't reach lumen Messages right now."; }
   msgUi();
 }
+// a message from someone else that wasn't here last time: banner + sound (not for the chat you're looking at)
+function mNotice() {
+  const first = !MS.seen, seen = MS.seen || {}, fresh = [];
+  MS.threads.forEach(t => {
+    const id = t.last ? +t.last.id || 0 : 0;
+    if (!first && t.last && !t.last.mine && t.unread && id > (seen[t.k] || 0) && !(MS.open === t.k && msgVisible())) fresh.push(t);
+    seen[t.k] = Math.max(id, seen[t.k] || 0);
+  });
+  MS.seen = seen;
+  if (fresh.length) { mDing(); msgBanner(fresh[0]); }
+}
+// the device rings the screen the moment a message lands; this is the back-up check, once a minute
+setInterval(() => { if (MS.tok && !document.hidden) mLoad(); }, 60000);
 async function mChat(k) {
   MS.open = k;
   const c = MS.chats[k] || (MS.chats[k] = { msgs: null, other: { k, name: MS.names[k] || "", lumen: null }, typing: false });
